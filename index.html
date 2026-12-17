@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NEON LOOP // 3D Infinite Cyber-Runner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <!-- Vignette & Chrono Slow-Mo Overlay -->
+  <div id="fx-overlay"></div>
+
+  <!-- In-Game HUD -->
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="hud-card hud-left">
+        <div class="label">SCORE</div>
+        <div id="hud-score" class="value">000000</div>
+        <div class="sub-row">
+          <span class="badge" id="hud-combo">x1.0</span>
+          <span class="best-text">BEST <span id="hud-best">0</span></span>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="loop-pill">
+          <span class="loop-label">LOOP</span>
+          <span id="hud-loop" class="loop-num">01</span>
+        </div>
+        <div class="progress-track">
+          <div id="hud-loop-bar" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="hud-card hud-right">
+        <div class="label">VELOCITY</div>
+        <div class="value"><span id="hud-speed">1.00</span> <span class="unit">MACH</span></div>
+        <div class="sub-row right-align">
+          <span id="hud-shield" class="shield-indicator active">SHIELD ONLINE</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-bottom">
+      <div class="chrono-box">
+        <div class="chrono-header">
+          <span>CHRONO PHASE [SPACE]</span>
+          <span id="hud-chrono-pct">100%</span>
+        </div>
+        <div class="chrono-bar">
+          <div id="hud-chrono-fill" class="chrono-fill"></div>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-mute" class="icon-btn" title="Toggle Audio (M)">🔊</button>
+        <button id="btn-pause" class="icon-btn" title="Pause (P)">⏸</button>
+      </div>
+    </div>
+
+    <!-- Floating Event Banner -->
+    <div id="event-banner" class="event-banner"></div>
+  </div>
+
+  <!-- Start Screen -->
+  <div id="screen-start" class="overlay-screen">
+    <div class="panel">
+      <div class="eyebrow">3D WEBGL // INFINITE ORBITAL CIRCUIT</div>
+      <h1 class="title" data-text="NEON LOOP">NEON LOOP</h1>
+      <p class="subtitle">
+        Pilot your cyber-craft across a colossal 3D toroidal loop. Every 360° orbit accelerates reality,
+        mutates the circuit, and spawns a holographic <strong>Ghost Echo</strong> of your previous loop.
+      </p>
+
+      <div class="controls-grid">
+        <div class="ctrl-item"><kbd>A</kbd> <kbd>D</kbd> / <kbd>←</kbd> <kbd>→</kbd><span>Orbit Tube 360°</span></div>
+        <div class="ctrl-item"><kbd>W</kbd> / <kbd>↑</kbd><span>Overdrive Boost</span></div>
+        <div class="ctrl-item"><kbd>SPACE</kbd> / <kbd>SHIFT</kbd><span>Chrono Slow-Mo</span></div>
+        <div class="ctrl-item"><kbd>DRAG</kbd><span>Mouse / Touch Steer</span></div>
+      </div>
+
+      <div class="start-meta">
+        <span>HIGH SCORE: <strong id="start-best">0</strong></span>
+        <span>MAX LOOP: <strong id="start-max-loop">01</strong></span>
+      </div>
+
+      <button id="btn-start" class="primary-btn">INITIATE LOOP</button>
+    </div>
+  </div>
+
+  <!-- Pause Screen -->
+  <div id="screen-pause" class="overlay-screen hidden">
+    <div class="panel compact">
+      <h2 class="screen-heading">LOOP SUSPENDED</h2>
+      <div class="btn-row">
+        <button id="btn-resume" class="primary-btn">RESUME</button>
+        <button id="btn-restart-pause" class="secondary-btn">RESTART</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Over Screen -->
+  <div id="screen-gameover" class="overlay-screen hidden">
+    <div class="panel">
+      <div class="eyebrow danger">SIGNAL TERMINATED</div>
+      <h2 class="screen-heading">LOOP FRACTURED</h2>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="label">FINAL SCORE</div>
+          <div id="go-score" class="stat-val">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">LOOPS COMPLETED</div>
+          <div id="go-loops" class="stat-val">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">CRYSTALS</div>
+          <div id="go-crystals" class="stat-val">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">BEST SCORE</div>
+          <div id="go-best" class="stat-val accent">0</div>
+        </div>
+      </div>
+
+      <button id="btn-retry" class="primary-btn">RE-ENTER LOOP</button>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
