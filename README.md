@@ -2,7 +2,7 @@
 
 A 3D WebGL space-circuit runner built with **Three.js**, **UnrealBloomPass HDR post-processing**, **custom GLSL shaders**, **procedural 3D models**, **Time-Echo Ghost replays**, and a **zero-asset Web Audio synthwave engine**.
 
-Zero build step required — designed for instant free deployment on **Cloudflare Pages**.
+Configured out-of-the-box for free **Cloudflare Workers (Static Assets)** deployment with zero build step.
 
 ## Core Features
 - **3D Toroidal Loop Circuit**: Fly along a colossal glowing 3D torus suspended around a pulsing Dyson Singularity Core. Roll 360° freely around the tube to dodge monoliths and laser walls.
@@ -19,18 +19,22 @@ Zero build step required — designed for instant free deployment on **Cloudflar
 | Mouse / Touch Drag | Steer smoothly on desktop or mobile |
 | `P` / `M` | Pause / Mute Audio |
 
-## Deploy to Cloudflare Pages (Free)
+## Deploy to Cloudflare Workers (Free)
 
-### Option 1: Git Integration (Recommended)
-1. Go to **Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git**.
+### Option 1: Git Integration in Dashboard (Recommended)
+1. Go to **Cloudflare Dashboard → Workers & Pages → Create → Workers → Import a repository**.
 2. Select the `neon-loop` repository.
-3. Configure build settings:
-   - **Framework preset**: `None`
+3. Keep the defaults (Wrangler auto-detects `wrangler.jsonc`):
    - **Build command**: *(leave empty)*
-   - **Build output directory**: `/`
-4. Click **Save and Deploy** — live in ~15 seconds.
+   - **Deploy command**: `npx wrangler deploy`
+4. Click **Deploy** — live on `https://neon-loop.<your-subdomain>.workers.dev` in ~15 seconds.
 
 ### Option 2: Wrangler CLI
 ```bash
-npx wrangler pages deploy . --project-name=neon-loop
+npx wrangler deploy
+```
+
+### Local Preview
+```bash
+npx wrangler dev
 ```
